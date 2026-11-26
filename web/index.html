@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Folio ATS · CV değerlendirme</title><link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css"></head>
+<body>
+<header><div class="word"><span class="mark" aria-hidden="true">f</span> Folio <small>ATS</small></div>
+<button id="settings" class="subtle"><span aria-hidden="true">⚙</span> Model ayarları</button></header>
+<main>
+<nav aria-label="Değerlendirme araçları"><button id="matchTab" aria-current="page">İlan eşleştirme</button><button id="readTab">CV okunabilirliği</button></nav>
+<section class="intro"><div><h1 id="title">İlan <em>eşleştirme</em></h1>
+<p id="subtitle">İş ilanını ekleyin, aday dosyalarını yükleyin ve uyumu kanıtlarıyla karşılaştırın.</p></div>
+<div class="seal" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></section>
+<div class="layout"><section class="paper" id="jobPanel">
+<div class="panelhead"><h2>İş ilanı</h2><label class="link" id="txtLabel" tabindex="0" role="button" for="jobFile">TXT yükle ↑</label><input id="jobFile" type="file" accept=".txt" hidden></div>
+<textarea id="job" aria-label="İlan metni" placeholder="Rolü, sorumlulukları ve aranan nitelikleri buraya yapıştırın…"></textarea><small id="charCount">0 karakter</small>
+</section>
+<section class="paper" id="filePanel"><div class="panelhead"><h2 id="fileTitle">Aday dosyaları</h2><small id="count">0 dosya</small></div>
+<label class="drop" id="drop" for="files" tabindex="0" role="button"><span class="docicon" aria-hidden="true">↑</span><strong>CV seç veya buraya bırak</strong><span>PDF, DOCX veya TXT · En fazla 20 MB / dosya</span></label>
+<input type="file" multiple id="files" accept=".pdf,.docx,.txt" hidden><ul id="fileList"></ul></section></div>
+<div class="action"><div><b id="modelInfo">Model ayarları</b><small id="hint" aria-live="polite"></small></div><button id="run" class="primary" disabled>Değerlendir →</button></div>
+<div id="status" role="status"></div><progress id="progress" hidden></progress><section id="output" aria-live="polite"></section>
+</main>
+<dialog id="config"><form method="dialog"><div class="panelhead"><h2>Model ayarları</h2><button aria-label="Kapat" class="subtle">✕</button></div></form>
+<label>Sağlayıcı<select id="provider"></select></label><label>Model<select id="model"></select></label>
+<label id="customRow" hidden>Model kimliği<input id="custom"></label>
+<label>API anahtarı<input id="key" type="password" autocomplete="off" spellcheck="false"></label>
+<p id="keyHint">Anahtar yalnızca bu sayfa açıkken bellekte tutulur.</p>
+<button class="primary" id="done">Tamam</button></dialog>
+<script src="/app.js" defer></script></body></html>
